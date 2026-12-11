@@ -1,5 +1,18 @@
 # Anubis in front of a backend, without terminating the backend's TLS
 
+> [!WARNING]
+>
+> <table>
+>   <tr>
+>     <td width="160" align="center" valign="middle">
+>       <img src="./docs/drain.svg" width="140" alt="Warning sign showing a drainage pipe discharging water">
+>     </td>
+>     <td valign="middle">
+>       <p><strong>Vibeslop PoC.</strong> I believe there is some value to owning your own hardware but that's a difficult proposition given the current weather. This prototype demonstrates a simple anti-bot gate where TLS to the actual backend is not terminated at some middlebox. Why? No specific usecase, but I find it <strong>absurd</strong> that it's this difficult to have an encrypted connection that has some anti-DDoS measures built-in. <strong>This is a reaction to the modern over-reliance on Cloudflare;</strong> there must be a better, more independent way.</p><p>This is an ugly hack I will attribute to GPT 5.6 Sol, re-implemented and tested by Claude Fable 5.2.</p>
+>     </td>
+>   </tr>
+> </table>
+
 A proof of concept. A middle VPS puts an [Anubis](https://github.com/TecharoHQ/anubis)
 challenge in front of a backend, but the backend's TLS sessions end at the backend. The VPS
 never has a certificate or key for the hostnames the application is served on.
