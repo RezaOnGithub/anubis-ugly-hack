@@ -1,0 +1,18 @@
+# Challenge every request, whatever the User-Agent. Anubis's default policy
+# only challenges browser-looking clients and lets e.g. curl straight through,
+# which here would hand out tokens for free.
+bots:
+  - name: challenge-everything
+    path_regex: .*
+    action: CHALLENGE
+    challenge:
+      # Memory-hard Argon2id proof of work (WebAssembly, with a JS fallback).
+      # Difficulty is in the wasm scale; 4 is roughly `fast` difficulty 4.
+      algorithm: argon2id
+      difficulty: 4
+
+dnsbl: false
+
+status_codes:
+  CHALLENGE: 200
+  DENY: 200

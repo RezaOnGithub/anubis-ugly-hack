@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 644" width="1040" height="644" role="img"
+     aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">Two connections, two places where TLS ends</title>
+  <desc id="d">The gate connection's TLS ends at the middle VPS, which runs Anubis and redirects to a token hostname. The app connection's TLS passes through the VPS and ends at the backend. Connections without a valid token are refused at the VPS.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#1f2933"/>
+    </marker>
+    <g id="lock">
+      <circle r="15" fill="#fff" stroke="currentColor" stroke-width="3"/>
+      <rect x="-6" y="-2" width="12" height="9" rx="1.5" fill="currentColor"/>
+      <path d="M-3.5,-2 v-3 a3.5,3.5 0 0 1 7,0 v3" fill="none" stroke="currentColor" stroke-width="2"/>
+    </g>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .ink { fill: #1f2933; } .muted { fill: #5f6b7a; }
+      .h { font-size: 15px; font-weight: 700; } .s { font-size: 12px; }
+      .lane { font-size: 13.5px; font-weight: 700; }
+      .band { font-size: 11px; font-weight: 700; fill: #fff; letter-spacing: .04em; }
+    </style>
+  </defs>
+
+  <rect x=".5" y=".5" width="1039" height="643" rx="12" fill="#fff" stroke="#d9dee5"/>
+  <text x="24" y="38" class="ink" font-size="20" font-weight="700">Two connections, two places where TLS ends</text>
+  <text x="24" y="60" class="muted" font-size="13">The middle VPS runs the challenge, but for the application itself it only ever forwards ciphertext.</text>
+
+  <!-- the three parties -->
+  <rect x="24" y="84" width="140" height="536" rx="10" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="94" y="112" text-anchor="middle" class="ink h">Browser</text>
+
+  <rect x="400" y="84" width="300" height="536" rx="10" fill="#fffbeb" stroke="#f59e0b"/>
+  <text x="550" y="112" text-anchor="middle" class="ink h">Middle VPS</text>
+  <text x="550" y="130" text-anchor="middle" class="muted s">gate + Anubis · holds no backend key</text>
+
+  <rect x="876" y="84" width="140" height="536" rx="10" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="946" y="112" text-anchor="middle" class="ink h">Backend</text>
+  <text x="946" y="130" text-anchor="middle" class="muted s">only holder of the</text>
+  <text x="946" y="145" text-anchor="middle" class="muted s mono">*.app key</text>
+
+  <!-- 1: gate connection -->
+  <circle cx="188" cy="186" r="10" fill="#1f2933"/>
+  <text x="188" y="190.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">1</text>
+  <text x="204" y="191" class="ink lane">Gate connection</text>
+  <line x1="164" y1="220" x2="452" y2="220" stroke="#2563eb" stroke-width="18"/>
+  <text x="282" y="224" text-anchor="middle" class="band">TLS SESSION</text>
+  <use href="#lock" x="452" y="220" color="#2563eb"/>
+  <text x="180" y="250" class="muted mono" font-size="11.5">SNI: gate.example.com</text>
+
+  <text x="550" y="180" text-anchor="middle" font-size="12" font-weight="700" fill="#1d4ed8">TLS ends here, with the gate's own cert</text>
+  <line x1="469" y1="220" x2="488" y2="220" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="490" y="202" width="104" height="36" rx="6" fill="#fff" stroke="#f59e0b"/>
+  <text x="542" y="218" text-anchor="middle" class="ink" font-size="12" font-weight="700">Anubis</text>
+  <text x="542" y="231" text-anchor="middle" class="muted" font-size="10.5">argon2id challenge</text>
+  <line x1="594" y1="220" x2="610" y2="220" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <rect x="612" y="202" width="74" height="36" rx="6" fill="#fff" stroke="#f59e0b"/>
+  <text x="649" y="218" text-anchor="middle" class="ink" font-size="12" font-weight="700">mint</text>
+  <text x="649" y="231" text-anchor="middle" class="muted" font-size="10.5">signed token</text>
+
+  <path d="M649,238 V282 H166" fill="none" stroke="#1f2933" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="180" y="275" class="ink mono" font-size="11.5">302 → &lt;token&gt;.app.example.com</text>
+
+  <!-- 2: app connection -->
+  <circle cx="188" cy="366" r="10" fill="#1f2933"/>
+  <text x="188" y="370.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">2</text>
+  <text x="204" y="371" class="ink lane">App connection</text>
+  <line x1="164" y1="400" x2="896" y2="400" stroke="#059669" stroke-width="18"/>
+  <text x="282" y="404" text-anchor="middle" class="band">ONE TLS SESSION</text>
+  <text x="788" y="404" text-anchor="middle" class="band">SAME SESSION</text>
+  <use href="#lock" x="896" y="400" color="#059669"/>
+  <text x="180" y="430" class="muted mono" font-size="11.5">SNI: &lt;token&gt;.app.example.com</text>
+  <text x="962" y="396" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">TLS ends</text>
+  <text x="962" y="411" text-anchor="middle" font-size="12" font-weight="700" fill="#047857">here</text>
+
+  <rect x="466" y="326" width="168" height="44" rx="6" fill="#fff" stroke="#f59e0b"/>
+  <text x="550" y="344" text-anchor="middle" class="ink" font-size="12" font-weight="700">reads the server name</text>
+  <text x="550" y="359" text-anchor="middle" class="muted" font-size="11">verifies the token, nothing else</text>
+  <line x1="550" y1="370" x2="550" y2="391" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <text x="550" y="432" text-anchor="middle" class="muted" font-size="12" font-style="italic">copies bytes · cannot decrypt</text>
+
+  <!-- TCP spans under the app connection -->
+  <g stroke="#64748b" stroke-width="1.2" fill="none">
+    <path d="M170,456 v8 M170,460 H540 M540,456 v8"/>
+    <path d="M560,456 v8 M560,460 H890 M890,456 v8"/>
+  </g>
+  <text x="285" y="477" text-anchor="middle" class="muted" font-size="11">TCP connection A</text>
+  <text x="725" y="477" text-anchor="middle" class="muted" font-size="11">TCP connection B: the backend's peer is the VPS</text>
+
+  <!-- 3: anything else -->
+  <circle cx="188" cy="526" r="10" fill="#1f2933"/>
+  <text x="188" y="530.5" text-anchor="middle" fill="#fff" font-size="12" font-weight="700">3</text>
+  <text x="204" y="531" class="ink lane">Anything else</text>
+  <line x1="164" y1="560" x2="388" y2="560" stroke="#94a3b8" stroke-width="18"/>
+  <text x="270" y="564" text-anchor="middle" class="band">CLIENTHELLO</text>
+  <circle cx="400" cy="560" r="15" fill="#fff" stroke="#dc2626" stroke-width="3"/>
+  <path d="M394,554 l12,12 M406,554 l-12,12" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+  <text x="180" y="590" class="muted mono" font-size="11.5">SNI: forged · expired · none</text>
+  <text x="430" y="556" font-size="12" font-weight="700" fill="#b91c1c">No valid token in the SNI</text>
+  <text x="430" y="573" class="muted" font-size="12">TLS alert <tspan class="mono" font-size="11">unrecognized_name</tspan>, closed</text>
+  <line x1="704" y1="560" x2="872" y2="560" stroke="#cbd5e1" stroke-width="2" stroke-dasharray="5 5"/>
+  <text x="788" y="551" text-anchor="middle" class="muted" font-size="11.5">never contacted</text>
+</svg>

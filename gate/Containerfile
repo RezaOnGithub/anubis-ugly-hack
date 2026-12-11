@@ -1,0 +1,4 @@
+# The binary is built on the host by ../poc.sh (static, CGO off) and copied in.
+FROM docker.io/library/alpine:3.22
+COPY gate /usr/local/bin/gate
+ENTRYPOINT ["/usr/local/bin/gate"]

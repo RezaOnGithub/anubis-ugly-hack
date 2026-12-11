@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 520" width="1040" height="520" role="img"
+     aria-labelledby="t d" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">The proof of passing rides in the server name</title>
+  <desc id="d">The ClientHello is plaintext and carries the server name. The first label of that name is the token: base32 of a 4-byte expiry and a 16-byte HMAC over the expiry and the client address. The gate verifies it on every new connection without keeping state.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/>
+    </marker>
+    <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="8" height="8" fill="#eef1f5"/>
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#dbe1e8" stroke-width="5"/>
+    </pattern>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'DejaVu Sans Mono', monospace; }
+      .ink { fill: #1f2933; } .muted { fill: #5f6b7a; }
+      .cell { fill: #fff; stroke: #94a3b8; }
+      .ct { font-size: 12px; fill: #334155; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect x=".5" y=".5" width="1039" height="519" rx="12" fill="#fff" stroke="#d9dee5"/>
+  <text x="24" y="38" class="ink" font-size="20" font-weight="700">The proof of passing rides in the server name</text>
+  <text x="24" y="60" class="muted" font-size="13">The hostname is the one thing a site can make a browser put in its ClientHello. So the token is a hostname.</text>
+
+  <!-- what is on the wire -->
+  <text x="24" y="90" class="muted" font-size="12">First bytes of the app connection, as the VPS sees them</text>
+  <rect x="24" y="98" width="640" height="52" rx="6" fill="#f8fafc" stroke="#94a3b8"/>
+  <text x="38" y="121" class="ink" font-size="12.5" font-weight="700">ClientHello</text>
+  <text x="38" y="137" class="muted" font-size="11">plaintext</text>
+  <rect x="126" y="108" width="72" height="32" rx="4" class="cell"/><text x="162" y="128" class="ct">random</text>
+  <rect x="202" y="108" width="104" height="32" rx="4" class="cell"/><text x="254" y="128" class="ct">cipher suites</text>
+  <rect x="310" y="108" width="136" height="32" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text x="378" y="128" text-anchor="middle" class="mono" font-size="12.5" font-weight="700" fill="#92400e">server_name</text>
+  <rect x="450" y="108" width="88" height="32" rx="4" class="cell"/><text x="494" y="128" class="ct">key share</text>
+  <rect x="542" y="108" width="110" height="32" rx="4" class="cell"/><text x="597" y="128" class="ct">ALPN, …</text>
+
+  <rect x="676" y="98" width="340" height="52" rx="6" fill="url(#hatch)" stroke="#94a3b8"/>
+  <g transform="translate(700,125)" fill="#475569" stroke="#475569">
+    <rect x="-6" y="-3" width="12" height="9" rx="1.5" stroke="none"/>
+    <path d="M-3.5,-3 v-3 a3.5,3.5 0 0 1 7,0 v3" fill="none" stroke-width="2"/>
+  </g>
+  <text x="716" y="121" class="ink" font-size="12.5" font-weight="700">Everything after the two hellos</text>
+  <text x="716" y="137" class="muted" font-size="11">encrypted between browser and backend</text>
+
+  <!-- zoom into the name -->
+  <polygon points="310,141 446,141 700,196 60,196" fill="#fef3c7" opacity=".55"/>
+  <rect x="60" y="196" width="640" height="54" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.5"/>
+  <text x="80" y="230" class="mono" font-size="19"><tspan font-weight="700" fill="#b45309">nmoblx6b2577flxdvnd2wf7w6rggxrw7</tspan><tspan fill="#5f6b7a">.app.example.com</tspan></text>
+
+  <path d="M80,262 v8 M80,266 H446 M446,262 v8" stroke="#b45309" stroke-width="1.2" fill="none"/>
+  <text x="263" y="285" text-anchor="middle" class="ink" font-size="12">the token: one DNS label, 32 characters, base32 of 20 bytes</text>
+  <path d="M456,262 v8 M456,266 H636 M636,262 v8" stroke="#94a3b8" stroke-width="1.2" fill="none"/>
+  <text x="546" y="285" text-anchor="middle" class="muted" font-size="12">wildcard cert: backend only</text>
+
+  <!-- the 20 bytes -->
+  <rect x="80" y="312" width="73" height="46" rx="4" fill="#e0f2fe" stroke="#0284c7"/>
+  <text x="116.500" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="#075985">expiry</text>
+  <text x="116.500" y="348" text-anchor="middle" font-size="11" fill="#075985">4 bytes</text>
+  <rect x="153" y="312" width="293" height="46" rx="4" fill="#ede9fe" stroke="#7c3aed"/>
+  <text x="299.500" y="332" text-anchor="middle" font-size="12" font-weight="700" fill="#5b21b6">HMAC-SHA256</text>
+  <text x="299.500" y="348" text-anchor="middle" font-size="11" fill="#5b21b6">first 16 bytes</text>
+
+  <!-- what the MAC covers -->
+  <g stroke="#7c3aed" stroke-width="1.4" fill="none" marker-end="url(#arrow)">
+    <path d="M150,410 L214,362"/>
+    <path d="M300,410 L300,362"/>
+    <path d="M470,410 L386,362"/>
+  </g>
+  <rect x="80" y="412" width="150" height="44" rx="22" fill="#fff" stroke="#7c3aed"/>
+  <text x="155" y="431" text-anchor="middle" class="ink" font-size="12" font-weight="700">secret key</text>
+  <text x="155" y="446" text-anchor="middle" class="muted" font-size="11">stays on the VPS</text>
+  <rect x="246" y="412" width="110" height="44" rx="22" fill="#fff" stroke="#7c3aed"/>
+  <text x="301" y="431" text-anchor="middle" class="ink" font-size="12" font-weight="700">expiry</text>
+  <text x="301" y="446" text-anchor="middle" class="muted" font-size="11">default +1 h</text>
+  <rect x="372" y="412" width="196" height="44" rx="22" fill="#fff" stroke="#7c3aed"/>
+  <text x="470" y="431" text-anchor="middle" class="ink" font-size="12" font-weight="700">client address</text>
+  <text x="470" y="446" text-anchor="middle" class="muted" font-size="11">IPv4, or the IPv6 /64</text>
+  <text x="80" y="488" class="muted" font-size="12">No state: the gate needs only the SNI, the socket's peer address and the key.</text>
+
+  <!-- the check -->
+  <rect x="730" y="196" width="286" height="296" rx="8" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="748" y="224" class="ink" font-size="13.5" font-weight="700">On every new connection</text>
+  <g stroke="#059669" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M750,251 l4,4 l8,-9"/><path d="M750,279 l4,4 l8,-9"/><path d="M750,307 l4,4 l8,-9"/>
+  </g>
+  <text x="772" y="256" class="ink" font-size="12.5">label decodes to 20 bytes</text>
+  <text x="772" y="284" class="ink" font-size="12.5">MAC matches for this peer address</text>
+  <text x="772" y="312" class="ink" font-size="12.5">expiry is still in the future</text>
+  <line x1="748" y1="330" x2="998" y2="330" stroke="#e2e8f0"/>
+  <rect x="748" y="344" width="250" height="30" rx="6" fill="#ecfdf5" stroke="#10b981"/>
+  <text x="873" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#047857">all three: splice to the backend</text>
+  <rect x="748" y="382" width="250" height="30" rx="6" fill="#fef2f2" stroke="#ef4444"/>
+  <text x="873" y="402" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b91c1c">otherwise: TLS alert, close</text>
+  <text class="muted" font-size="11.5">
+    <tspan x="748" y="438">The SNI is sent in clear, so the token is</tspan>
+    <tspan x="748" y="454">public. The address binding and the</tspan>
+    <tspan x="748" y="470">expiry are what limit its value.</tspan>
+  </text>
+</svg>

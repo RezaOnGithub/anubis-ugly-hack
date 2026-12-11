@@ -1,0 +1,39 @@
+# The backend. It is the only component that has the key for *.app.<domain>,
+# so it is the only place where a client's TLS session ends.
+{
+	admin off
+	auto_https off
+	servers {
+		# The gate forwards TCP only, so don't advertise HTTP/3.
+		protocols h1 h2
+	}
+}
+
+{$APP_WILDCARD}:443 {
+	tls /certs/fullchain.pem /certs/key.pem
+	log
+
+	header Cache-Control no-store
+	header Content-Type "text/html; charset=utf-8"
+	respond <<HTML
+		<!doctype html>
+		<meta charset="utf-8">
+		<title>backend</title>
+		<style>
+			body { font: 16px/1.5 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1rem; }
+			td { padding: .15rem 1rem .15rem 0; vertical-align: top; }
+			td:first-child { color: #666; white-space: nowrap; }
+			code { word-break: break-all; }
+		</style>
+		<h1>Hello from the backend</h1>
+		<p>This response was encrypted by the backend. The middle VPS only forwarded ciphertext.</p>
+		<table>
+			<tr><td>host</td><td><code>{http.request.host}</code></td></tr>
+			<tr><td>uri</td><td><code>{http.request.uri}</code></td></tr>
+			<tr><td>protocol</td><td><code>{http.request.proto}</code></td></tr>
+			<tr><td>TLS</td><td><code>{http.request.tls.version} {http.request.tls.cipher_suite}</code></td></tr>
+			<tr><td>SNI seen by backend</td><td><code>{http.request.tls.server_name}</code></td></tr>
+			<tr><td>TCP peer seen by backend</td><td><code>{http.request.remote.host}</code> (the gate, not you)</td></tr>
+		</table>
+		HTML 200
+}
